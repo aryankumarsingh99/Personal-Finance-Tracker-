@@ -30,7 +30,6 @@ export default function Dashboard() {
     ? transactions
     : transactions.filter(tx => tx.type === filter);
 
-  // Chart data
   const income = transactions.filter(tx => tx.type === 'Income').reduce((sum, tx) => sum + tx.amount, 0);
   const expense = transactions.filter(tx => tx.type === 'Expense').reduce((sum, tx) => sum + Math.abs(tx.amount), 0);
   const chartData = {

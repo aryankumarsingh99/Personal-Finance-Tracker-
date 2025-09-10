@@ -1,6 +1,6 @@
 # Personal Finance Tracker
 
-A beautiful, smart, and secure web app to track your income, expenses, and savings goals. Built with React, Express, MongoDB Atlas, and Framer Motion.
+A beautiful, smart, and secure web app to track your income, expenses, and savings goals. Built with React, Express, MongoDB Atlas, Chart.js, and Framer Motion.
 
 ---
 
@@ -128,6 +128,14 @@ cd personal-finance-tracker
 - **Frontend:** React, Framer Motion, Chart.js, Tailwind CSS
 - **Backend:** Express, Mongoose, MongoDB Atlas
 - **Other:** dotenv, cors, body-parser
+
+---
+
+## Troubleshooting
+
+- If you see errors about missing modules, run `npm install` in both `Server` and `personal_finance_tracker` folders.
+- For MongoDB connection issues, double-check your `.env` file and connection string.
+- Make sure both servers are running on their respective ports.
 
 ---
 

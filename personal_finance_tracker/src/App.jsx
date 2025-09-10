@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
-import { Chart, registerables } from "chart.js";
-import { Bar, Doughnut } from "react-chartjs-2";
+import { Chart as ChartJS, registerables } from "chart.js";
 
-Chart.register(...registerables);
+ChartJS.register(...registerables);
 
 export default function HeroSection() {
-  const navigate = useNavigate();
+  const navigate = useNavigate(); 
   function handleGetStarted() {
     navigate("/dashboard");
   }
@@ -32,7 +31,7 @@ export default function HeroSection() {
 
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-black via-blue-900 to-black text-white overflow-hidden">
-      {/* Navbar */}
+      
       <nav className="flex justify-between items-center px-8 py-4">
         <div className="text-2xl font-bold text-blue-400">PF Tracker</div>
         <ul className="flex space-x-6 text-sm">
@@ -41,17 +40,32 @@ export default function HeroSection() {
               Dashboard
             </Link>
           </li>
-          <li className="hover:text-blue-600 cursor-pointer">Transactions</li>
-          <li className="hover:text-blue-600 cursor-pointer">Budgets</li>
-          <li className="hover:text-blue-600 cursor-pointer">Reports</li>
-          <li className="hover:text-blue-600 cursor-pointer">Settings</li>
+          <li>
+            <Link to="/transactions" className="hover:text-blue-600 cursor-pointer">
+              Transactions
+            </Link>
+          </li>
+          <li>
+            <Link to="/budgets" className="hover:text-blue-600 cursor-pointer">
+              Budgets
+            </Link>
+          </li>
+          <li>
+            <Link to="/reports" className="hover:text-blue-600 cursor-pointer">
+              Reports
+            </Link>
+          </li>
+          <li>
+            <Link to="/settings" className="hover:text-blue-600 cursor-pointer">
+              Settings
+            </Link>
+          </li>
         </ul>
         <button className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-full text-sm flex items-center space-x-2 text-white shadow-lg">
           <span>Sign Up</span>
         </button>
       </nav>
 
-      {/* Main Content with animation */}
       <motion.div
         className="flex flex-col items-center justify-center text-center h-[80vh] px-4"
         initial={{ opacity: 0, y: 40 }}
@@ -101,76 +115,6 @@ export default function HeroSection() {
       </motion.div>
       <footer className="absolute bottom-4 w-full text-center text-blue-300 text-xs">&copy; 2025 Personal Finance Tracker. All rights reserved.</footer>
 
-      {/* Chart.js Example */}
-      {/* <div className="max-w-4xl mx-auto py-16">
-        <h2 className="text-2xl font-bold text-center text-blue-200 mb-8">Your Financial Overview</h2>
-        <div className="bg-blue-800 p-6 rounded-lg shadow-lg">
-          <Bar
-            data={chartData}
-            options={{
-              responsive: true,
-              plugins: {
-                legend: {
-                  labels: {
-                    color: 'white',
-                  },
-                },
-              },
-              scales: {
-                x: {
-                  ticks: {
-                    color: 'white',
-                  },
-                  grid: {
-                    color: 'rgba(255, 255, 255, 0.1)',
-                  },
-                },
-                y: {
-                  ticks: {
-                    color: 'white',
-                  },
-                  grid: {
-                    color: 'rgba(255, 255, 255, 0.1)',
-                  },
-                },
-              },
-            }}
-          />
-          {chartData && chartData.datasets[0].data.length > 0 && (
-            <Doughnut
-              data={chartData}
-              options={{
-                responsive: true,
-                plugins: {
-                  legend: {
-                    labels: {
-                      color: 'white',
-                    },
-                  },
-                },
-                scales: {
-                  x: {
-                    ticks: {
-                      color: 'white',
-                    },
-                    grid: {
-                      color: 'rgba(255, 255, 255, 0.1)',
-                    },
-                  },
-                  y: {
-                    ticks: {
-                      color: 'white',
-                    },
-                    grid: {
-                      color: 'rgba(255, 255, 255, 0.1)',
-                    },
-                  },
-                },
-              }}
-            />
-          )}
-        </div>
-      </div>  */}
     </div>
   );
 }
