@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
+// Use environment variable for API URL, fallback to localhost for development
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 export default function EditPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -12,7 +15,7 @@ export default function EditPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`http://localhost:5000/transactions/${id}`)
+    fetch(`${API_URL}/transactions/${id}`)
       .then((res) => res.json())
       .then((data) => {
         if (data && data._id) {
@@ -35,7 +38,7 @@ export default function EditPage() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`http://localhost:5000/transactions/${id}`, {
+      const res = await fetch(`${API_URL}/transactions/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ description, amount, type }),

@@ -2,6 +2,9 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
+// Use environment variable for API URL, fallback to localhost for development
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 export default function DeletePage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -9,7 +12,7 @@ export default function DeletePage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/transactions/${id}`)
+    fetch(`${API_URL}/transactions/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setTx(data);
@@ -19,7 +22,7 @@ export default function DeletePage() {
   }, [id]);
 
   function handleDelete() {
-    fetch(`http://localhost:5000/transactions/${id}`, {
+    fetch(`${API_URL}/transactions/${id}`, {
       method: "DELETE",
     })
       .then((res) => res.json())

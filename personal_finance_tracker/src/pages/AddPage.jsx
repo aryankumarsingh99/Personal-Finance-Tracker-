@@ -2,6 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
+// Use environment variable for API URL, fallback to localhost for development
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 export default function AddPage() {
   const navigate = useNavigate();
   const [description, setDescription] = useState("");
@@ -15,7 +18,7 @@ export default function AddPage() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("http://localhost:5000/transactions", {
+      const res = await fetch(`${API_URL}/transactions`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ description, amount, type }),
