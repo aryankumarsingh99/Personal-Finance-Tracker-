@@ -8,7 +8,7 @@ const Transaction = require('./Model/Transaction');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Update CORS middleware here:
+ 
 app.use(cors({
   origin: [
     "https://personal-finance-tracker-wo8n.vercel.app",
@@ -23,7 +23,7 @@ app.use(bodyParser.json());
 
 connectDB();
 
-// Get all transactions
+ 
 app.get('/transactions', async (req, res) => {
   try {
     const transactions = await Transaction.find().sort({ date: -1 });

@@ -34,7 +34,7 @@ export default function HeroSection() {
       
       <nav className="flex justify-between items-center px-8 py-4">
         <div className="text-2xl font-bold text-blue-400">PF Tracker</div>
-        <ul className="flex space-x-6 text-sm">
+        {/* <ul className="flex space-x-6 text-sm">
           <li>
             <Link to="/dashboard" className="hover:text-blue-600 cursor-pointer">
               Dashboard
@@ -60,10 +60,10 @@ export default function HeroSection() {
               Settings
             </Link>
           </li>
-        </ul>
-        <button className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-full text-sm flex items-center space-x-2 text-white shadow-lg">
+        </ul> */}
+        {/* <button className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-full text-sm flex items-center space-x-2 text-white shadow-lg">
           <span>Sign Up</span>
-        </button>
+        </button> */}
       </nav>
 
       <motion.div
@@ -83,7 +83,7 @@ export default function HeroSection() {
         </motion.div>
 
         <motion.h1
-          className="text-4xl md:text-5xl font-extrabold mb-4 leading-snug text-blue-200"
+          className="text-4xl md:text-6xl font-extrabold mb-4 leading-snug text-blue-200"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.7 }}
