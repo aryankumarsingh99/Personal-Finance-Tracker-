@@ -8,13 +8,16 @@ const Transaction = require('./Model/Transaction');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Allow requests from your Vercel frontend and localhost
+// Update CORS middleware here:
 app.use(cors({
   origin: [
     "https://personal-finance-tracker-wo8n.vercel.app",
     "http://localhost:5173"
-  ]
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
 }));
+
+app.options('*', cors());
 
 app.use(bodyParser.json());
 
