@@ -6,9 +6,16 @@ const connectDB = require('./db');
 const Transaction = require('./Model/Transaction');
 
 const app = express();
-const PORT = process.env.PORT || 5000; // Use env variable, fallback to 5000
+const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+// Allow requests from your Vercel frontend and localhost
+app.use(cors({
+  origin: [
+    "https://personal-finance-tracker-wo8n.vercel.app",
+    "http://localhost:5173"
+  ]
+}));
+
 app.use(bodyParser.json());
 
 connectDB();
