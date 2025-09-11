@@ -1,6 +1,8 @@
 # Personal Finance Tracker
 
-A beautiful, smart, and secure web app to track your income, expenses, and savings goals. Built with React, Express, MongoDB Atlas, Chart.js, and Framer Motion.
+Personal Finance Tracker is a full-stack web application designed to help users efficiently manage their income, expenses, and savings. The platform provides an intuitive interface to add transactions, categorize expenses, and visualize spending habits through interactive charts.
+
+The frontend is built with React + Vite and deployed on Vercel, while the backend is powered by Node.js, Express, and MongoDB Atlas, deployed on Render. Secure API integration ensures smooth communication between client and server.
 
 ---
 
